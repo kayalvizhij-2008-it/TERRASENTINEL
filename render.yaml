@@ -1,0 +1,38 @@
+# Render deployment configuration for the TerraSentinel backend.
+# Docs: https://render.com/docs/render-yaml
+#
+# Frontend deploys on Vercel (see frontend/vercel.json), database on
+# Supabase PostgreSQL. Set CORS_ORIGINS to your Vercel domain after the
+# first deploy.
+
+services:
+  - type: web
+    name: terrasentinel-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      # PostgreSQL DSN from Supabase (Settings → Database → Connection string,
+      # use the psycopg flavour: postgresql+psycopg://...). Leave unset to run
+      # on the ephemeral local SQLite disk (data resets on redeploy).
+      - key: DATABASE_URL
+        sync: false
+      # Comma-separated list of your Vercel frontend origins.
+      - key: CORS_ORIGINS
+        value: https://your-frontend.vercel.app
+      - key: STORAGE_DIR
+        value: ./storage
+      # Optional integrations — create as secret env vars in the Render UI.
+      - key: LLM_API_KEY
+        sync: false
+      - key: SENTINELHUB_CLIENT_ID
+        sync: false
+      - key: SENTINELHUB_CLIENT_SECRET
+        sync: false

@@ -1,0 +1,11 @@
+name,region,type,lat,lon,description
+Yamuna River — Wazirabad Stretch,Delhi NCR,river,28.705,77.205,Urban river stretch receiving treated and untreated sewage inflow (simulated site).
+Upper Lake — Bhopal,Madhya Pradesh,lake,23.242,77.362,Surface water reservoir with low observed pressure (simulated site).
+Periyar River — Eloor Belt,Kerala,river,10.064,76.303,River reach downstream of a dense industrial belt (simulated site).
+Cooum River — Chennai Reach,Tamil Nadu,river,13.063,80.277,City river channel with limited flow (simulated site).
+Mula-Mutha Confluence — Pune,Maharashtra,river,18.521,73.872,Confluence of two urban rivers (simulated site).
+Coimbatore Groundwater Zone,Tamil Nadu,groundwater,11.017,76.967,Shallow groundwater used for irrigation and domestic supply (simulated site).
+Howrah Industrial Belt,West Bengal,industrial_zone,22.596,88.324,Drainage channel through a manufacturing cluster (simulated site).
+Karnal Agricultural Belt,Haryana,agricultural,29.686,76.985,Drainage from intensively farmed fields (simulated site).
+Pulicat Wetland Channel,Tamil Nadu / Andhra Pradesh,wetland,13.623,80.331,Lagoon wetland channel with seasonal flow (simulated site).
+Kollam Estuary Mixing Zone,Kerala,coastal,8.888,76.615,Estuarine mixing zone upstream of a harbour (simulated site).

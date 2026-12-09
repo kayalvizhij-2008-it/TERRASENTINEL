@@ -1,0 +1,220 @@
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { Menu, X } from "lucide-react";
+
+const NAV = [
+  { to: "/dashboard", label: "Dashboard", code: "01" },
+  { to: "/map", label: "Map", code: "02" },
+  { to: "/water-quality", label: "Water", code: "03" },
+  { to: "/intelligence", label: "Intelligence", code: "04" },
+  { to: "/community", label: "Community", code: "05" },
+  { to: "/reports", label: "Analytics", code: "06" },
+  { to: "/explore", label: "Satellite", code: "07" },
+  { to: "/about", label: "About", code: "08" },
+];
+
+const SATELLITE_LINKS = [
+  { to: "/compare", label: "Compare dates" },
+  { to: "/indicators", label: "Indicators" },
+  { to: "/insights", label: "AI briefs" },
+];
+
+export function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
+  return (
+    <motion.div
+      style={{ scaleX }}
+      className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-signal via-pulse to-alert"
+      aria-hidden
+    />
+  );
+}
+
+function Wordmark() {
+  return (
+    <Link to="/" className="group flex items-center gap-3" aria-label="TerraSentinel home">
+      <span className="relative grid h-8 w-8 place-items-center border border-mist/30">
+        <span className="absolute inset-0 border border-signal/40 transition-transform duration-500 group-hover:rotate-45" />
+        <span className="h-1.5 w-1.5 rounded-full bg-pulse shadow-[0_0_12px_2px_rgba(213,244,91,0.6)]" />
+      </span>
+      <span className="flex flex-col leading-none">
+        <span className="font-display text-[15px] font-semibold tracking-tight text-paper">
+          Terra<span className="text-signal">Sentinel</span>
+        </span>
+        <span className="mono mt-1 text-[9px] tracking-[0.28em]">earth intelligence</span>
+      </span>
+    </Link>
+  );
+}
+
+export default function Shell({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <div className="relative">
+      <ScrollProgress />
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-mist/10 bg-ink/70 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-[1560px] items-center justify-between px-5 md:px-8">
+          <Wordmark />
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+            {NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  [
+                    "group relative flex items-baseline gap-1.5 px-2 py-2 text-[13px] transition-colors",
+                    isActive ? "text-paper" : "text-mist/65 hover:text-paper",
+                  ].join(" ")
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className="mono hidden text-[8px] text-signal/60 xl:inline">{item.code}</span>
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute inset-x-2 -bottom-px h-px bg-signal"
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="hidden items-center gap-3 lg:flex">
+            <span className="mono flex items-center gap-2 text-[9px]">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pulse opacity-75" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-pulse" />
+              </span>
+              demo dataset live
+            </span>
+            <Link to="/dashboard" className="btn btn-ghost !py-2 !px-4 !text-[10px]">
+              Open dashboard
+            </Link>
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="grid h-10 w-10 place-items-center border border-mist/20 text-paper lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <X size={16} /> : <Menu size={16} />}
+          </button>
+        </div>
+      </header>
+
+      {open && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="fixed inset-0 z-40 bg-ink/97 pt-16 lg:hidden"
+        >
+          <nav className="flex flex-col px-6 py-6" aria-label="Mobile">
+            {NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  [
+                    "flex items-baseline justify-between border-b border-mist/10 py-4 font-display text-2xl",
+                    isActive ? "text-signal" : "text-paper",
+                  ].join(" ")
+                }
+              >
+                <span>{item.label}</span>
+                <span className="mono">{item.code}</span>
+              </NavLink>
+            ))}
+            <Link to="/dashboard" className="btn btn-primary mt-8 w-full">
+              Open dashboard
+            </Link>
+          </nav>
+        </motion.div>
+      )}
+
+      <main className="relative">{children}</main>
+
+      <footer className="relative border-t border-mist/10 bg-abyss">
+        <div className="mx-auto grid max-w-[1560px] gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
+          <div>
+            <Wordmark />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist/70">
+              Intelligent environmental monitoring, pollution risk prediction &amp; community
+              protection. Every number is computed from a traceable source at request time.
+            </p>
+            <p className="mono mt-6 text-[9px] leading-relaxed text-mist/40">
+              Imagery: Copernicus Sentinel-2 · USGS Landsat · NASA GIBS / EOSDIS
+            </p>
+          </div>
+          <div>
+            <p className="mono mb-4 text-[9px] text-signal/70">Platform</p>
+            <ul className="space-y-2 text-sm text-mist/70">
+              {NAV.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="transition-colors hover:text-pulse">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mono mb-3 mt-6 text-[9px] text-signal/70">Satellite analysis</p>
+            <ul className="space-y-2 text-sm text-mist/70">
+              {SATELLITE_LINKS.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="transition-colors hover:text-pulse">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="mono mb-4 text-[9px] text-signal/70">Method</p>
+            <ul className="space-y-2 text-sm text-mist/70">
+              <li>
+                <Link to="/about" className="transition-colors hover:text-pulse">
+                  Data provenance
+                </Link>
+              </li>
+              <li>
+                <Link to="/about#limits" className="transition-colors hover:text-pulse">
+                  Known limitations
+                </Link>
+              </li>
+              <li>
+                <a href="/api/docs" className="transition-colors hover:text-pulse" target="_blank" rel="noreferrer">
+                  API reference
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-mist/10">
+          <div className="mx-auto flex max-w-[1560px] flex-col gap-2 px-5 py-5 text-[11px] text-mist/45 md:flex-row md:items-center md:justify-between md:px-8">
+            <span>© {new Date().getFullYear()} TerraSentinel — open Earth observation.</span>
+            <span className="mono text-[9px]">Sample/simulated data is labelled on every view · no fabricated statistics</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

@@ -19,9 +19,9 @@ services:
         value: production
       - key: LOG_LEVEL
         value: INFO
-      # PostgreSQL DSN from Supabase (Settings → Database → Connection string,
-      # use the psycopg flavour: postgresql+psycopg://...). Leave unset to run
-      # on the ephemeral local SQLite disk (data resets on redeploy).
+      # Render Postgres (internal DSN, psycopg flavour). Leave unset to run on
+      # the ephemeral local SQLite disk (data resets on redeploy).
+      # Example: postgresql+psycopg://user:pass@dpg-xxxx/dbname?sslmode=require
       - key: DATABASE_URL
         sync: false
       # Comma-separated list of your Vercel frontend origins.

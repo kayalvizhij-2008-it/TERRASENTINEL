@@ -16,19 +16,19 @@ const INDEXES = [
   {
     code: "NDVI",
     formula: "(NIR − Red) / (NIR + Red)",
-    tone: "#d5f45b",
+    tone: "#B9D66B",
     body: "Vegetation vigour from Sentinel-2 B08 and B04. Separates canopy from bare soil, built-up land and water.",
   },
   {
     code: "NDWI",
     formula: "(Green − NIR) / (Green + NIR)",
-    tone: "#38ddf2",
+    tone: "#56BDAA",
     body: "Open surface water from B03 and B08. Used for flood extent, reservoir change and shoreline movement.",
   },
   {
     code: "MNDWI",
     formula: "(Green − SWIR) / (Green + SWIR)",
-    tone: "#b6b8d1",
+    tone: "#78966A",
     body: "Water with improved built-up discrimination from B03 and B11. The sturdier choice near cities and ports.",
   },
 ];
@@ -158,7 +158,7 @@ export default function Landing() {
       <section ref={pinned} className="relative h-screen overflow-hidden bg-abyss">
         <EarthScene progress={progress} reduced={Boolean(reduce)} />
 
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,transparent_8%,rgba(6,10,20,0.5)_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_55%_45%,transparent_8%,rgba(16,27,23,0.55)_70%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(8,14,28,0.94)_0%,rgba(8,14,28,0.72)_38%,rgba(8,14,28,0.18)_68%,rgba(8,14,28,0)_100%)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
 

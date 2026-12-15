@@ -1,15 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #080e1c;
-  --color-abyss: #060a14;
-  --color-deep: #102b40;
-  --color-shelf: #14324a;
-  --color-signal: #38ddf2;
-  --color-pulse: #d5f45b;
-  --color-alert: #ff806d;
-  --color-mist: #b6b8d1;
-  --color-paper: #f3f0e8;
+  /* TerraSentinel Earth Intelligence palette */
+  --color-obsidian: #101B17;
+  --color-forest: #183629;
+  --color-moss: #78966A;
+  --color-lime: #B9D66B;
+  --color-gold: #C5A875;
+  --color-teal: #56BDAA;
+  --color-ivory: #F1F0E7;
+  --color-coral: #E78369;
+
+  /* Legacy semantic aliases (kept so existing components keep working) */
+  --color-ink: #101B17;
+  --color-abyss: #0d1714;
+  --color-deep: #183629;
+  --color-shelf: #1f4033;
+  --color-signal: #56BDAA;
+  --color-pulse: #B9D66B;
+  --color-alert: #E78369;
+  --color-mist: #78966A;
+  --color-paper: #F1F0E7;
 
   --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;

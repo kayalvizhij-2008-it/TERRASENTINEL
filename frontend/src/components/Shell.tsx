@@ -2,23 +2,27 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 
-const NAV = [
-  { to: "/dashboard", label: "Dashboard", code: "01" },
-  { to: "/map", label: "Map", code: "02" },
-  { to: "/water-quality", label: "Water", code: "03" },
-  { to: "/intelligence", label: "Intelligence", code: "04" },
-  { to: "/community", label: "Community", code: "05" },
-  { to: "/reports", label: "Analytics", code: "06" },
-  { to: "/explore", label: "Satellite", code: "07" },
-  { to: "/about", label: "About", code: "08" },
+// Ten environmental intelligence modules, grouped to keep the bar clean.
+const EXPLORE_LINKS = [
+  { to: "/explore", label: "Earth Explorer", code: "02" },
+  { to: "/indicators", label: "Climate Watch", code: "03" },
+  { to: "/compare", label: "Land & Forest Intelligence", code: "04" },
+  { to: "/water-quality", label: "Water Intelligence", code: "05" },
+  { to: "/map", label: "Air Quality", code: "06" },
 ];
 
-const SATELLITE_LINKS = [
-  { to: "/compare", label: "Compare dates" },
-  { to: "/indicators", label: "Indicators" },
-  { to: "/insights", label: "AI briefs" },
+const INTELLIGENCE_LINKS = [
+  { to: "/intelligence", label: "Risk Intelligence", code: "08" },
+  { to: "/insights", label: "AI Insights", code: "09" },
+];
+
+const TOP_LINKS = [
+  { to: "/dashboard", label: "Overview", code: "01" },
+  { to: "/reports", label: "Analytics", code: "07" },
+  { to: "/reports", label: "Reports", code: "10" },
+  { to: "/about", label: "About", code: "11" },
 ];
 
 export function ScrollProgress() {
@@ -52,10 +56,14 @@ function Wordmark() {
 
 export default function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [exploreOpen, setExploreOpen] = useState(false);
+  const [intelOpen, setIntelOpen] = useState(false);
   const { pathname } = useLocation();
 
   useEffect(() => {
     setOpen(false);
+    setExploreOpen(false);
+    setIntelOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -72,13 +80,105 @@ export default function Shell({ children }: { children: ReactNode }) {
         <div className="mx-auto flex h-16 max-w-[1560px] items-center justify-between px-5 md:px-8">
           <Wordmark />
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-            {NAV.map((item) => (
+            {TOP_LINKS.slice(0, 1).map((item) => (
               <NavLink
-                key={item.to}
+                key={item.label}
                 to={item.to}
                 className={({ isActive }) =>
                   [
-                    "group relative flex items-baseline gap-1.5 px-2 py-2 text-[13px] transition-colors",
+                    "group relative flex items-baseline gap-1.5 px-3 py-2 text-[13px] transition-colors",
+                    isActive ? "text-paper" : "text-mist/65 hover:text-paper",
+                  ].join(" ")
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className="mono hidden text-[8px] text-signal/60 xl:inline">{item.code}</span>
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute inset-x-2 -bottom-px h-px bg-signal"
+                      />
+                    )}
+                  </>
+                )}
+              </NavLink>
+            ))}
+
+            {/* Explore dropdown */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => { setExploreOpen((v) => !v); setIntelOpen(false); }}
+                className="group relative flex items-center gap-1.5 px-3 py-2 text-[13px] text-mist/65 transition-colors hover:text-paper"
+                aria-expanded={exploreOpen}
+              >
+                <span className="mono hidden text-[8px] text-signal/60 xl:inline">02-06</span>
+                <span>Explore</span>
+                <ChevronDown size={13} className={`transition-transform ${exploreOpen ? "rotate-180" : ""}`} />
+              </button>
+              {exploreOpen && (
+                <div className="absolute left-0 top-full z-50 mt-2 w-64 border border-mist/20 bg-ink/95 p-2 backdrop-blur-xl shadow-2xl">
+                  {EXPLORE_LINKS.map((item) => (
+                    <NavLink
+                      key={item.label}
+                      to={item.to}
+                      className={({ isActive }) =>
+                        [
+                          "flex items-center justify-between px-3 py-2 text-[13px] transition-colors",
+                          isActive ? "bg-deep/40 text-paper" : "text-mist/70 hover:bg-deep/30 hover:text-paper",
+                        ].join(" ")
+                      }
+                    >
+                      <span>{item.label}</span>
+                      <span className="mono text-[8px] text-signal/50">{item.code}</span>
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Intelligence dropdown */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => { setIntelOpen((v) => !v); setExploreOpen(false); }}
+                className="group relative flex items-center gap-1.5 px-3 py-2 text-[13px] text-mist/65 transition-colors hover:text-paper"
+                aria-expanded={intelOpen}
+              >
+                <span className="mono hidden text-[8px] text-signal/60 xl:inline">08-09</span>
+                <span>Intelligence</span>
+                <ChevronDown size={13} className={`transition-transform ${intelOpen ? "rotate-180" : ""}`} />
+              </button>
+              {intelOpen && (
+                <div className="absolute left-0 top-full z-50 mt-2 w-60 border border-mist/20 bg-ink/95 p-2 backdrop-blur-xl shadow-2xl">
+                  {INTELLIGENCE_LINKS.map((item) => (
+                    <NavLink
+                      key={item.label}
+                      to={item.to}
+                      className={({ isActive }) =>
+                        [
+                          "flex items-center justify-between px-3 py-2 text-[13px] transition-colors",
+                          isActive ? "bg-deep/40 text-paper" : "text-mist/70 hover:bg-deep/30 hover:text-paper",
+                        ].join(" ")
+                      }
+                    >
+                      <span>{item.label}</span>
+                      <span className="mono text-[8px] text-signal/50">{item.code}</span>
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {TOP_LINKS.slice(1).map((item) => (
+              <NavLink
+                key={item.label}
+                to={item.to}
+                className={({ isActive }) =>
+                  [
+                    "group relative flex items-baseline gap-1.5 px-3 py-2 text-[13px] transition-colors",
                     isActive ? "text-paper" : "text-mist/65 hover:text-paper",
                   ].join(" ")
                 }
@@ -129,9 +229,9 @@ export default function Shell({ children }: { children: ReactNode }) {
           className="fixed inset-0 z-40 bg-ink/97 pt-16 lg:hidden"
         >
           <nav className="flex flex-col px-6 py-6" aria-label="Mobile">
-            {NAV.map((item) => (
+            {[...TOP_LINKS.slice(0, 1), ...EXPLORE_LINKS, ...INTELLIGENCE_LINKS, ...TOP_LINKS.slice(1)].map((item) => (
               <NavLink
-                key={item.to}
+                key={item.label + item.to}
                 to={item.to}
                 className={({ isActive }) =>
                   [
@@ -151,7 +251,7 @@ export default function Shell({ children }: { children: ReactNode }) {
         </motion.div>
       )}
 
-      <main className="relative">{children}</main>
+      <main className="relative z-10">{children}</main>
 
       <footer className="relative border-t border-mist/10 bg-abyss">
         <div className="mx-auto grid max-w-[1560px] gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:px-8">
@@ -168,8 +268,8 @@ export default function Shell({ children }: { children: ReactNode }) {
           <div>
             <p className="mono mb-4 text-[9px] text-signal/70">Platform</p>
             <ul className="space-y-2 text-sm text-mist/70">
-              {NAV.map((item) => (
-                <li key={item.to}>
+              {[...TOP_LINKS.slice(0, 1), ...EXPLORE_LINKS, ...INTELLIGENCE_LINKS, ...TOP_LINKS.slice(1, 3)].map((item) => (
+                <li key={item.label + item.to}>
                   <Link to={item.to} className="transition-colors hover:text-pulse">
                     {item.label}
                   </Link>
@@ -178,7 +278,7 @@ export default function Shell({ children }: { children: ReactNode }) {
             </ul>
             <p className="mono mb-3 mt-6 text-[9px] text-signal/70">Satellite analysis</p>
             <ul className="space-y-2 text-sm text-mist/70">
-              {SATELLITE_LINKS.map((item) => (
+              {EXPLORE_LINKS.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="transition-colors hover:text-pulse">
                     {item.label}

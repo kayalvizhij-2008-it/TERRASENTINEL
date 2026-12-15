@@ -11,8 +11,22 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta
 from typing import Any
 
+import asyncio
+import logging
+
 from app.config import settings
-from app.services.http import request_bytes
+from app.services import cache as ttl_cache
+from app.services.http import get_client, request_bytes
+
+logger = logging.getLogger(__name__)
+
+# GIBS mosaics lag real time by days and some dates have no mosaic at all,
+# so "today - 3 days" routinely 404s and the map renders black. The layers
+# endpoint probes backwards for the newest date that actually serves tiles
+# and caches the answer for 6 hours; this constant is only the offline
+# fallback when every probe fails.
+_FALLBACK_LAG_DAYS = 14
+_PROBE_TTL_SECONDS = 6 * 60 * 60
 
 LAYERS: dict[str, dict[str, Any]] = {
     "truecolor": {

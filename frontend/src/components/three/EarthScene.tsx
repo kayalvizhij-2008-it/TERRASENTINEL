@@ -28,7 +28,7 @@ function Stars() {
 
   return (
     <points geometry={geometry}>
-      <pointsMaterial size={0.035} color="#b6b8d1" sizeAttenuation transparent opacity={0.7} depthWrite={false} />
+      <pointsMaterial size={0.035} color="#F1F0E7" sizeAttenuation transparent opacity={0.6} depthWrite={false} />
     </points>
   );
 }
@@ -45,15 +45,15 @@ function Satellite() {
     <group ref={group}>
       <mesh>
         <boxGeometry args={[0.065, 0.065, 0.12]} />
-        <meshStandardMaterial color="#f3f0e8" metalness={0.6} roughness={0.4} />
+        <meshStandardMaterial color="#F1F0E7" metalness={0.6} roughness={0.4} />
       </mesh>
       <mesh position={[0.15, 0, 0]}>
         <boxGeometry args={[0.2, 0.006, 0.09]} />
-        <meshStandardMaterial color="#38ddf2" emissive="#38ddf2" emissiveIntensity={0.5} metalness={0.5} roughness={0.3} />
+        <meshStandardMaterial color="#56BDAA" emissive="#56BDAA" emissiveIntensity={0.5} metalness={0.5} roughness={0.3} />
       </mesh>
       <mesh position={[-0.15, 0, 0]}>
         <boxGeometry args={[0.2, 0.006, 0.09]} />
-        <meshStandardMaterial color="#38ddf2" emissive="#38ddf2" emissiveIntensity={0.5} metalness={0.5} roughness={0.3} />
+        <meshStandardMaterial color="#56BDAA" emissive="#56BDAA" emissiveIntensity={0.5} metalness={0.5} roughness={0.3} />
       </mesh>
     </group>
   );
@@ -128,7 +128,7 @@ function Globe({ progress, reduced }: EarthSceneProps) {
             emissiveIntensity={0.22}
           />
         ) : (
-          <meshStandardMaterial key="empty" color="#0e1e2b" roughness={1} metalness={0} />
+          <meshStandardMaterial key="empty" color="#0d1714" roughness={1} metalness={0} />
         )}
       </mesh>
       <mesh ref={clouds}>
@@ -146,7 +146,7 @@ function Globe({ progress, reduced }: EarthSceneProps) {
       </mesh>
       <mesh>
         <sphereGeometry args={[1.34, 64, 64]} />
-        <meshBasicMaterial color="#38ddf2" transparent opacity={0.045} side={THREE.BackSide} />
+        <meshBasicMaterial color="#56BDAA" transparent opacity={0.06} side={THREE.BackSide} />
       </mesh>
       <Satellite />
     </group>
@@ -155,7 +155,7 @@ function Globe({ progress, reduced }: EarthSceneProps) {
 
 export default function EarthScene({ progress, reduced = false }: EarthSceneProps) {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#0d1d2a_0%,#0a1520_45%,#060a14_100%)]">
+    <div className="absolute inset-0 overflow-hidden bg-[radial-gradient(circle_at_50%_45%,#183629_0%,#101B17_45%,#0a120f_100%)]">
       <Canvas
         camera={{ position: [0, 0.1, 5.9], fov: 42 }}
         dpr={[1, 1.8]}
@@ -164,7 +164,7 @@ export default function EarthScene({ progress, reduced = false }: EarthSceneProp
       >
         <ambientLight intensity={0.55} />
         <directionalLight position={[3.2, 1.8, 4.4]} intensity={2.1} color="#fff6e4" />
-        <directionalLight position={[-4, -1.2, 2.4]} intensity={0.45} color="#38ddf2" />
+        <directionalLight position={[-4, -1.2, 2.4]} intensity={0.45} color="#56BDAA" />
         <Globe progress={progress} reduced={reduced} />
         <Stars />
       </Canvas>

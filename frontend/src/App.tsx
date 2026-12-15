@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
+import LivingEarthAtmosphere from "./components/LivingEarthAtmosphere";
 import Shell from "./components/Shell";
 import Landing from "./pages/Landing";
 import Dashboard from "./pages/Dashboard";
@@ -24,8 +25,11 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const heavy = pathname === "/explore" || pathname === "/map" || pathname === "/compare";
   return (
-    <div className="grain min-h-screen bg-ink">
+    <div className="grain min-h-screen bg-ink relative">
+      <LivingEarthAtmosphere density={heavy ? "low" : "medium"} />
       <ScrollToTop />
       <Shell>
         <Routes>

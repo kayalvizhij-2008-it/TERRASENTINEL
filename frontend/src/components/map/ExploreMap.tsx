@@ -34,19 +34,19 @@ export default function ExploreMap({ lat, lon, onPick, bbox, tileUrl, attribute,
           aoi: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
         },
         layers: [
-          { id: "void", type: "background", paint: { "background-color": "#080e1c" } },
+          { id: "void", type: "background", paint: { "background-color": "#101B17" } },
           {
             id: "gibs",
             type: "raster",
             source: "gibs",
             paint: { "raster-opacity": 0.92, "raster-saturation": -0.25, "raster-contrast": 0.08 },
           },
-          { id: "aoi-fill", type: "fill", source: "aoi", paint: { "fill-color": "#38ddf2", "fill-opacity": 0.12 } },
+          { id: "aoi-fill", type: "fill", source: "aoi", paint: { "fill-color": "#56BDAA", "fill-opacity": 0.12 } },
           {
             id: "aoi-line",
             type: "line",
             source: "aoi",
-            paint: { "line-color": "#d5f45b", "line-width": 1.4, "line-dasharray": [3, 2] },
+            paint: { "line-color": "#B9D66B", "line-width": 1.4, "line-dasharray": [3, 2] },
           },
         ],
       },
@@ -186,12 +186,12 @@ export default function ExploreMap({ lat, lon, onPick, bbox, tileUrl, attribute,
       )}
       <style>{`
         .ts-marker { position: relative; width: 1px; height: 1px; }
-        .ts-marker-ring { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border: 1px solid rgba(213,244,91,0.55); border-radius: 999px; animation: ts-pulse 2.8s ease-out infinite; }
-        .ts-marker-dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 999px; background: #d5f45b; box-shadow: 0 0 14px 3px rgba(213,244,91,0.55); }
+        .ts-marker-ring { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border: 1px solid rgba(185,214,107,0.55); border-radius: 999px; animation: ts-pulse 2.8s ease-out infinite; }
+        .ts-marker-dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 999px; background: #B9D66B; box-shadow: 0 0 14px 3px rgba(185,214,107,0.55); }
         .ts-marker-label { position: absolute; left: 18px; top: -30px; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #f3f0e8; background: rgba(8,14,28,0.82); border: 1px solid rgba(182,184,209,0.22); padding: 4px 8px; }
         @keyframes ts-pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
-        .maplibregl-ctrl-attrib { background: rgba(8,14,28,0.7) !important; color: #b6b8d1 !important; font-size: 9px !important; }
-        .maplibregl-ctrl-attrib a { color: #38ddf2 !important; }
+        .maplibregl-ctrl-attrib { background: rgba(16,27,23,0.7) !important; color: #78966A !important; font-size: 9px !important; }
+        .maplibregl-ctrl-attrib a { color: #56BDAA !important; }
         .maplibregl-ctrl-group { background: rgba(8,14,28,0.8) !important; border: 1px solid rgba(182,184,209,0.2) !important; }
         .maplibregl-ctrl-group button span { filter: invert(0.9); }
       `}</style>

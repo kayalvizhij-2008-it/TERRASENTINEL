@@ -5,12 +5,12 @@ export type RiskTrend = "improving" | "worsening" | "stable";
 export type ReportStatus = "open" | "in_review" | "resolved";
 
 export const SEVERITY_COLOR: Record<string, string> = {
-  low: "#d5f45b",
-  moderate: "#38ddf2",
-  high: "#ffb454",
-  critical: "#ff806d",
-  info: "#38ddf2",
-  warning: "#ffb454",
+  low: "#B9D66B",
+  moderate: "#56BDAA",
+  high: "#C5A875",
+  critical: "#E78369",
+  info: "#56BDAA",
+  warning: "#C5A875",
 };
 
 export function severityColor(value: string | null | undefined): string {

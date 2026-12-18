@@ -11,6 +11,13 @@
   --color-ivory: #F1F0E7;
   --color-coral: #E78369;
 
+  /* Scientific multi-tone palette (portable demo layer; used by demo components) */
+  --color-demo-cyan: #38BDF8; // Water, Atmosphere, Telemetry & Active UI
+  --color-demo-amber: #F59E0B; // Temperature anomalies, Energy, Heatwaves
+  --color-demo-coral: #F43F5E; // Critical Alerts, Wildfire, Flood Risk
+  --color-demo-violet: #A78BFA; // AI Copilot, Satellite Bands, Confidence
+  --color-demo-emerald: #10B981; // Vegetation & NDVI ONLY
+
   /* Legacy semantic aliases (kept so existing components keep working) */
   --color-ink: #101B17;
   --color-abyss: #0d1714;

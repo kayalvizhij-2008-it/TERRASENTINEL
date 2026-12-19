@@ -13,6 +13,9 @@ import Compare from "./pages/Compare";
 import Indicators from "./pages/Indicators";
 import Insights from "./pages/Insights";
 import Reports from "./pages/Reports";
+import Copilot from "./pages/Copilot";
+import Forecast from "./pages/Forecast";
+import EarlyWarning from "./pages/EarlyWarning";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
@@ -44,6 +47,9 @@ export default function App() {
           <Route path="/indicators" element={<Indicators />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/reports" element={<Reports />} />
+          <Route path="/copilot" element={<Copilot />} />
+          <Route path="/forecast" element={<Forecast />} />
+          <Route path="/early-warning" element={<EarlyWarning />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

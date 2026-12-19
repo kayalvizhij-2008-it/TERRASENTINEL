@@ -14,8 +14,11 @@ const EXPLORE_LINKS = [
 ];
 
 const INTELLIGENCE_LINKS = [
-  { to: "/intelligence", label: "Risk Intelligence", code: "08" },
-  { to: "/insights", label: "AI Insights", code: "09" },
+  { to: "/copilot", label: "Earth Intelligence Copilot", code: "08" },
+  { to: "/intelligence", label: "Risk Intelligence", code: "09" },
+  { to: "/forecast", label: "Risk Forecast", code: "10" },
+  { to: "/early-warning", label: "Early Warning", code: "11" },
+  { to: "/insights", label: "AI Insights", code: "12" },
 ];
 
 const TOP_LINKS = [
@@ -147,12 +150,12 @@ export default function Shell({ children }: { children: ReactNode }) {
                 className="group relative flex items-center gap-1.5 px-3 py-2 text-[13px] text-mist/65 transition-colors hover:text-paper"
                 aria-expanded={intelOpen}
               >
-                <span className="mono hidden text-[8px] text-signal/60 xl:inline">08-09</span>
+                <span className="mono hidden text-[8px] text-signal/60 xl:inline">08-12</span>
                 <span>Intelligence</span>
                 <ChevronDown size={13} className={`transition-transform ${intelOpen ? "rotate-180" : ""}`} />
               </button>
               {intelOpen && (
-                <div className="absolute left-0 top-full z-50 mt-2 w-60 border border-mist/20 bg-ink/95 p-2 backdrop-blur-xl shadow-2xl">
+                <div className="absolute left-0 top-full z-50 mt-2 w-64 border border-mist/20 bg-ink/95 p-2 backdrop-blur-xl shadow-2xl">
                   {INTELLIGENCE_LINKS.map((item) => (
                     <NavLink
                       key={item.label}

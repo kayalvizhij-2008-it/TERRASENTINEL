@@ -8,7 +8,10 @@ import type {
   Aoi,
   CommunityReport,
   CommunityReportDetail,
+  CopilotResponse,
   DashboardPayload,
+  EarlyWarningsResponse,
+  RiskForecastResponse,
   HealthResponse,
   Hotspot,
   IndexName,
@@ -263,6 +266,25 @@ export function alerts(
   params: { status?: string; limit?: number } = {},
 ): Promise<{ count: number; alerts: AlertRecord[] }> {
   return request(`/alerts${query(params)}`);
+}
+
+export function riskForecast(
+  params: { location_id?: number; horizon_weeks?: number } = {},
+): Promise<RiskForecastResponse> {
+  return request(`/risk-forecast${query(params)}`);
+}
+
+export function earlyWarnings(
+  params: { severity?: string; category?: string; limit?: number } = {},
+): Promise<EarlyWarningsResponse> {
+  return request(`/early-warnings${query(params)}`);
+}
+
+export function copilotAsk(question: string): Promise<CopilotResponse> {
+  return request("/copilot/ask", {
+    method: "POST",
+    body: JSON.stringify({ question }),
+  });
 }
 
 export type { AnalysisResult };

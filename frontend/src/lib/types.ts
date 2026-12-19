@@ -484,6 +484,82 @@ export interface AiAnalysisSummary {
   engine: string;
 }
 
+/* ── Forecast, early warning and copilot ─────────────────────────────── */
+
+export interface ForecastPoint {
+  date: string;
+  score: number;
+  label: SeverityLevel;
+  kind: "observed" | "forecast";
+  readings?: number;
+  score_low?: number;
+  score_high?: number;
+}
+
+export interface RiskForecastResponse {
+  generated_at: string;
+  kind: "forecast";
+  scope: { location_id: number | null; location_name: string; locations: number; readings_used: number };
+  horizon_weeks: number;
+  observed: ForecastPoint[];
+  forecast: ForecastPoint[];
+  latest_observed: ForecastPoint | null;
+  projected_end: ForecastPoint | null;
+  trend: { direction: "rising" | "falling" | "stable" | "insufficient_data"; slope_per_week: number; r_squared: number | null; n_weeks: number };
+  confidence: { level: "low" | "moderate" | "high"; score: number; rationale: string };
+  crossing: { from_label: string; to_label: string; date: string; description: string } | null;
+  method: { model: string; interval: string; risk_scale: string };
+  limitations: string[];
+  data_source: string;
+  disclaimer: string;
+}
+
+export type WarningCategory = "threshold" | "trend" | "forecast" | "hotspot" | "community";
+
+export interface EarlyWarning {
+  id: string;
+  category: WarningCategory;
+  severity: SeverityLevel;
+  title: string;
+  reason: string;
+  kind: "observed" | "derived" | "forecast";
+  location: { id: number | null; name: string; region: string | null; lat: number | null; lon: number | null };
+  parameter: { key: string; label: string; unit: string } | null;
+  value: number | null;
+  threshold: number | null;
+  reference_band: string | null;
+  observed_at: string | null;
+  evidence: string[];
+  recommendation: string;
+}
+
+export interface EarlyWarningsResponse {
+  generated_at: string;
+  anchor: string | null;
+  count: number;
+  total: number;
+  summary: { critical: number; high: number; moderate: number; low: number; by_category: Record<string, number> };
+  warnings: EarlyWarning[];
+  rules: string[];
+  data_source: string;
+  disclaimer: string;
+}
+
+export interface CopilotResponse {
+  question: string;
+  intent: string;
+  answer: string;
+  bullets: string[];
+  evidence: { label: string; value: string; source: string }[];
+  suggestions: string[];
+  engine: string;
+  ai_generated: boolean;
+  grounding_note: string;
+  generated_at: string;
+  data_source: string;
+  disclaimer: string;
+}
+
 export interface AlertRecord {
   id: number;
   alert_type: string;

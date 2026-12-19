@@ -16,7 +16,9 @@ from sqlalchemy import text
 from app.api import (
     community,
     comparison,
+    early_warning,
     environmental,
+    forecast,
     imagery,
     indicators,
     insights,
@@ -185,6 +187,8 @@ for module in (
     indicators,
     insights,
     projects,
+    forecast,
+    early_warning,
 ):
     app.include_router(module.router)
 
@@ -250,6 +254,9 @@ async def meta():
             "change_detection": True,
             "ai_insights": "llm" if settings.llm_enabled else "rule-based fallback",
             "reports": "pdf",
+            "risk_forecast": "linear trend on weekly risk scores, labelled as forecast",
+            "early_warnings": True,
+            "copilot": "deterministic over stored data",
         },
         "notes": [
             "Index statistics are computed from satellite pixels at request time.",

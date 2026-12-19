@@ -304,7 +304,12 @@ export default function Shell({ children }: { children: ReactNode }) {
                 </Link>
               </li>
               <li>
-                <a href="/api/docs" className="transition-colors hover:text-pulse" target="_blank" rel="noreferrer">
+                <a
+                  href={`${((import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "http://127.0.0.1:8000").replace(/\/+$/, "")}/docs`}
+                  className="transition-colors hover:text-pulse"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   API reference
                 </a>
               </li>

@@ -30,10 +30,19 @@ MIN_TREND_POINTS = 8
 def _threshold_text(key: str) -> str:
     spec = PARAMETERS[key]
     if spec["direction"] == "outside_range":
-        return f"{spec['warn']}-{spec['warn_high']} {spec['unit']}"
+        return (
+            f"acceptable {spec['warn']}-{spec['warn_high']} {spec['unit']}; "
+            f"critical outside {spec['critical']}-{spec['critical_high']} {spec['unit']}"
+        )
     if spec["direction"] == "below":
-        return f"> {spec['warn']} {spec['unit']} (critical below {spec['critical']})"
-    return f"< {spec['warn']} {spec['unit']} (critical above {spec['critical']})"
+        return (
+            f"warning below {spec['warn']} {spec['unit']}; "
+            f"critical below {spec['critical']} {spec['unit']}"
+        )
+    return (
+        f"warning above {spec['warn']} {spec['unit']}; "
+        f"critical above {spec['critical']} {spec['unit']}"
+    )
 
 
 def _threshold_value(key: str, value: float, severity: str) -> float:
@@ -84,10 +93,9 @@ def build_early_warnings(
                 spec = PARAMETERS[key]
                 threshold = _threshold_value(key, value, severity_label)
                 warn = "critical" if severity_label == "critical" else "moderate"
-                direction_word = "below" if spec["direction"] == "below" else "outside"
                 reason = (
-                    f"Latest sample value {value:g} {spec['unit']} is {direction_word} the "
-                    f"{'critical' if severity_label == 'critical' else 'reference'} band "
+                    f"Latest sample value {value:g} {spec['unit']} breaches the "
+                    f"{'critical' if severity_label == 'critical' else 'warning'} reference band "
                     f"({_threshold_text(key)})."
                 )
                 recommendation = (
